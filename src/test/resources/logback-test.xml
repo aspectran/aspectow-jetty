@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<configuration>t
+<configuration>
 
-    <include file="${aspectran.basePath:-app}/config/logging/included/logback-default.xml"/>
-    <include file="${aspectran.basePath:-app}/config/logging/included/logback-scheduler.xml"/>
-    <include file="${aspectran.basePath:-app}/config/logging/included/logback-jetty.xml"/>
-    <include file="${aspectran.basePath:-app}/config/logging/included/logback-console.xml"/>
+    <property name="LOGGING_ASPECTRAN_LEVEL" value="debug"/>
+
+    <include resource="com/aspectran/logging/logback/logback-file.xml"/>
+    <include resource="com/aspectran/logging/logback/logback-scheduler.xml"/>
+    <include resource="com/aspectran/logging/logback/logback-accesslog.xml"/>
+    <include resource="com/aspectran/logging/logback/logback-console.xml"/>
 
     <logger name="com.aspectran.daemon.command.polling.DefaultFileCommander" level="trace"/>
-    <logger name="aspectow.demo" level="debug"/>
+    <logger name="com.aspectran.aspectow.appmon.engine.persist.db.mapper" level="error"/>
+    <logger name="com.aspectran.aspectow.console.common.db.mapper" level="error"/>
 
 </configuration>
